@@ -1,113 +1,437 @@
+## 회원가입
+
 ### POST /sign-up
+
 **Request**
-token_id
-name
-nickname
-email
+
+- Body
+
+```json
+{
+	"tokenId":"abcd1234"
+	"name":"구구구구"
+	"nickname":"gugugugu"
+	"email":"gugu@gmail.com"
+}
+```
 
 **Response**
-- success
-statusCode : 200
-token
-user: {user_id, name, nickname, email}
 
-- fail
-statusCode : 
-errorMessage :
+- Success
 
+  - Response Header
+
+  | Key           | Value                                      |
+  | ------------- | ------------------------------------------ |
+  | Authorization | eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzd |
+
+  - StatusCode : 200
+
+  - Body
+
+    ```json
+    {
+      "userId":1,
+     	"name":"구구구구",
+      "nickname":"gugugugu",
+      "email":"gugu@gmail.com"
+    }
+    ```
+
+- Fail
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+    	"message":"회원가입에 실패했습니다."
+    }
+    ```
+
+## 로그인
 
 ### POST /sign-in
 
 **Request**
-token_id
-email
+
+- Body
+
+  ```json
+  {
+  	"tokenId":"abcd1234"
+  	"email":"gugu@gmail.com"
+  }
+  ```
 
 **Response**
-- success
-statusCode : 200
-token
-user: {user_id, name, nickname, email}
 
-- fail
-statusCode : 
-errorMessage :
+| Key           | Value                                      |
+| ------------- | ------------------------------------------ |
+| Authorization | eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzd |
+
+- Success
+
+  - StatusCode : 200
+
+  - Body
+
+    ```json
+    {
+    	"user":
+      {
+        "userId":1,
+        "name":"구구구구",
+        "nickname":"gugugugu",
+        "email":"gugu@gmail.com"
+      }
+    }
+    ```
+
+- Fail
+
+  - StatusCode : 
+
+  - Body
+
+    ```json
+    {
+      "errorMessage":""
+    }
+    ```
+
+
 
 ---
-header
-Authorization: token
 
+
+
+**Request Header**
+
+| Key           | Value                                      |
+| ------------- | ------------------------------------------ |
+| Authorization | eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzd |
+
+
+
+## 메일함
 
 ### GET /postbox
+
 **Request**
-user_id
+
+- Body
+
+  ```json
+  {
+  	"userId":1
+  }
+  ```
 
 **Response**
-{
-  letters: [
-    {
-      sendingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate },
-      receivingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate }
-    }
-  ]
-}
 
+- Success
+
+  - StatusCode:
+
+  - Body
+
+    ```json
+    {
+      "letters": [
+        {
+          "sendingLetter": 
+          {
+            "letterId"
+            "reciverId":"", 
+            "senderId":"",
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"", 
+            "content":"", 
+            "createDate":"" 
+          },
+          "receivingLetter": 
+          { 
+            "letterId"
+            "reciverId":"", 
+            "senderId":"", 
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"", 
+            "content":"", 
+            "createDate":"" 
+          }
+        }
+      ]
+    }
+    ```
+
+- Fail
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+    	"message":""
+    }
+    ```
+
+
+
+## 편지쓰기
 
 ### POST /letter
+
 **Request**
-user_id
-sender_name
-reciever_name
-title
-content
-pre_letter_id
 
-**Response**
-{
-  letters: [
-    {
-      sendingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate },
-      receivingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate }
-    }
-  ]
-}
+- Body
 
+  ```json
+  {
+    "userId":1,
+    "senderName":1,
+    "recieverName":"",
+    "title":"",
+    "content":"",
+    "preLetterId":""
+  }
+  ```
 
-### DELETE /letter/{letter_id} # 전체 삭제, 하나만 삭제
-**Request**
-uid
-
+  
 
 **Response**
 
-{
-  letters: [
+- Success
+
+  - StatusCode
+
+  - Body
+
+    ```json
     {
-      sendingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate },
-      receivingLetter: { reciverID, senderID, senderName, reciverName, title, content, createDate }
+      "letters": [
+        {
+          "sendingLetter": {
+            "letterId":1
+            "reciverId":2, 
+            "senderId":1, 
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"", 
+            "content":"", 
+            "createDate":""
+          },
+          "receivingLetter": {
+            "letterId":1
+            "reciverId":1, 
+            "senderId":2, 
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"", 
+            "content":"", 
+            "createDate":"" 
+          }
+        }
+      ]
     }
-  ]
-}
+    ```
+
+
+
+## 편지 삭제
+
+### DELETE /letter
+
+**Request**
+
+- Body
+
+  ```json
+  {
+    "userId":1
+    "letterId":[1,2]
+  }
+  ```
+
+**Response**
+
+- Success
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+      "letters": [
+        {
+          "sendingLetter": 
+          { 
+            "letterId":2,
+            "reciverId":3, 
+            "senderId":1, 
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"", 
+            "content":"",
+            "createDate":""
+          },
+          "receivingLetter": 
+          { 
+            "letterId":3,
+            "reciverID":1, 
+            "senderID":3, 
+            "senderName":"", 
+            "reciverName":"", 
+            "title":"",
+            "content":"", 
+            "createDate":"" 
+          }
+        }
+      ]
+    }
+    ```
+
+
+
+## 마이페이지
 
 ### GET /mypage
+
 **Request**
-uid
+
+- Body
+
+  ```json
+  {
+  	"userId":1
+  }
+  ```
 
 **Response**
-user: {user_id, name, nickname, email, subscribe}
+
+- Success
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+    	"user": 
+    	{
+    		"userId":1, 
+    		"name":"", 
+    		"nickname":"", 
+    		"email":"", 
+    		"subscribe":""
+    	}
+    }
+    ```
+
+- Fail
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    "message":""
+    ```
+
+
+
+## 알림설정
 
 
 ### POST /mypage/setting
+
 **Request**
-uid
-subscribe: bool
+
+- Body
+
+  ```json
+  {
+  	"userId":1,
+  	"subscribe":true
+  }
+  ```
 
 **Response**
-subscribe
+
+- Success
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+      "subscribe":false
+    }
+    ```
+
+    
+
+- Fail
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+    	"message":
+    }
+    ```
+
+
+
+## 닉네임 변경
 
 ### PUT /mypage
+
 **Request**
-uid
-nickname
+
+- StatusCode
+
+- Body
+
+  ```json
+  {
+  	"userId":1
+  	"nickname":
+  }
+  ```
 
 **Response**
-user: {nickname}
+
+- Success
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+      "user":{
+        "nickname":""
+      }
+    }
+    ```
+
+- Fail
+
+  - StatusCode
+
+  - Body
+
+    ```json
+    {
+    	"message":
+    }
+    ```
