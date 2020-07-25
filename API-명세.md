@@ -31,9 +31,9 @@
 
     ```json
     {
-      "userId":1,
+	"userId":1,
      	"name":"구구구구",
-      "nickname":"gugugugu",
+      	"nickname":"gugugugu",
       "email":"gugu@gmail.com"
     }
     ```
@@ -81,8 +81,8 @@
     {
     	"user":
       {
-        "userId":1,
-        "name":"구구구구",
+      	"userId":1,
+	"name":"구구구구",
         "nickname":"gugugugu",
         "email":"gugu@gmail.com"
       }
